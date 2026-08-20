@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Practise the 2025 US naturalization civics test - all 128 questions, under the real rules.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#101724" media="(prefers-color-scheme:dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CitizenPrep">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23fff' stroke='%238C6620' stroke-width='2'/%3E%3Cpath d='M20 9l3 6.4 6.8.9-5 5 1.25 6.9L20 24.9l-6.05 3.3 1.25-6.9-5-5 6.8-.9z' fill='%238C6620'/%3E%3C/svg%3E">
+<title>CitizenPrep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,400&family=Spectral:wght@500;600&display=swap">
+<style>
+:root{
+  --ink:#16233A; --ink-2:#3A4759; --muted:#6B7789;
+  --paper:#F7F8FA; --card:#FFFFFF; --line:#DFE3EA;
+  --brass:#8C6620; --brass-soft:#F0E6D2;
+  --good:#2E7D5B; --good-soft:#E4F0EA;
+  --bad:#B4402F; --bad-soft:#F8E7E3;
+  --shadow:0 1px 2px rgba(22,35,58,.06),0 8px 24px -12px rgba(22,35,58,.18);
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+  --ink:#E6EAF2; --ink-2:#B3BDCE; --muted:#8A94A6;
+  --paper:#101724; --card:#18202F; --line:#2A3446;
+  --brass:#D9AE5E; --brass-soft:#2E2716;
+  --good:#5FBF92; --good-soft:#16301F;
+  --bad:#E0705C; --bad-soft:#331A16;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+}
+}
+:root[data-theme="dark"]{
+  --ink:#E6EAF2; --ink-2:#B3BDCE; --muted:#8A94A6;
+  --paper:#101724; --card:#18202F; --line:#2A3446;
+  --brass:#D9AE5E; --brass-soft:#2E2716;
+  --good:#5FBF92; --good-soft:#16301F;
+  --bad:#E0705C; --bad-soft:#331A16;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 64px}
+h1,h2,h3{font-family:Spectral,Georgia,"Times New Roman",serif;font-weight:600;text-wrap:balance;margin:0}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tnum{font-variant-numeric:tabular-nums}
+
+header{padding:26px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand h1{font-size:26px;letter-spacing:-.01em}
+.brand .tag{font-size:13px;color:var(--muted)}
+.seal{width:26px;height:26px;flex:none;align-self:center}
+
+nav.modes{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);
+  border-radius:11px;padding:4px;margin-top:16px}
+nav.modes button{flex:1;appearance:none;border:0;background:transparent;color:var(--ink-2);
+  font:inherit;font-size:14px;font-weight:600;padding:9px 6px;border-radius:8px;cursor:pointer}
+nav.modes button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+nav.modes button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:10px}
+.row.wrap{flex-wrap:wrap}
+
+button.btn{appearance:none;font:inherit;font-weight:650;cursor:pointer;border-radius:10px;
+  padding:14px 18px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  transition:transform .08s ease}
+button.btn:active{transform:translateY(1px)}
+button.btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.btn.good{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+button.btn.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+button.btn.wide{width:100%}
+button.btn.half{flex:1}
+
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:4px 0 0}
+.rules div{background:var(--card);padding:11px 8px;text-align:center}
+.rules b{display:block;font-size:21px;font-family:Spectral,serif;line-height:1.2}
+.rules span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+.scorebar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.pip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;
+  padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.pip.good{color:var(--good);border-color:var(--good);background:var(--good-soft)}
+.pip.bad{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.track{height:5px;background:var(--line);border-radius:99px;overflow:hidden;flex:1;min-width:90px}
+.track i{display:block;height:100%;background:var(--brass);transition:width .3s ease}
+
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;
+  padding:3px 9px;border-radius:99px;background:var(--brass-soft);color:var(--brass)}
+.chip.plain{background:transparent;color:var(--muted);padding-left:0}
+.qtext{font-family:Spectral,Georgia,serif;font-size:24px;line-height:1.35;margin:0 0 4px}
+.qnum{font-size:13px;color:var(--muted);font-weight:600}
+
+ul.answers{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.answers li{padding:11px 14px;background:var(--paper);border:1px solid var(--line);
+  border-radius:9px;font-size:16px}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px;padding-left:12px;
+  border-left:2px solid var(--brass)}
+
+.verdict{text-align:center;padding:10px 0 4px}
+.verdict .big{font-family:Spectral,serif;font-size:44px;line-height:1;letter-spacing:-.02em}
+.verdict .big.pass{color:var(--good)} .verdict .big.fail{color:var(--bad)}
+.verdict p{color:var(--muted);margin:8px 0 0;font-size:15px}
+
+.browse-sec{margin-top:22px}
+.browse-sec>h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);
+  font-family:"Public Sans",sans-serif;font-weight:700;margin-bottom:10px}
+details.q{border-bottom:1px solid var(--line);padding:11px 0}
+details.q summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:flex-start;
+  font-size:16px;line-height:1.45}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+details.q summary .n{color:var(--muted);font-weight:700;font-size:13px;min-width:30px;
+  padding-top:3px;font-variant-numeric:tabular-nums}
+details.q[open] summary{font-weight:650}
+details.q .body{padding:6px 0 4px 40px}
+.star{color:var(--brass);font-weight:700}
+
+input[type=search]{width:100%;font:inherit;padding:12px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=search]:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+
+label.toggle{display:flex;gap:11px;align-items:flex-start;cursor:pointer;font-size:15px}
+label.toggle input{margin-top:4px;accent-color:var(--brass);width:17px;height:17px;flex:none}
+label.toggle span small{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+
+.flip{min-height:200px;display:flex;flex-direction:column;justify-content:center;
+  cursor:pointer;text-align:center}
+.flip .hint{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin-top:16px}
+
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--muted)}
+footer code{font-size:12px;background:var(--brass-soft);color:var(--brass);
+  padding:1px 6px;border-radius:5px}
+/* ---------- setup / profile ---------- */
+.banner{display:flex;gap:12px;align-items:flex-start;background:var(--brass-soft);
+  border:1px solid var(--brass);border-radius:var(--r);padding:14px 16px;font-size:14.5px;
+  line-height:1.5;color:var(--ink)}
+.banner b{display:block;font-size:15px}
+.banner .go{margin-top:9px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+  background:var(--brass);color:var(--card);border:0;border-radius:8px;padding:8px 14px}
+.banner .go.ghost{background:transparent;color:var(--brass);
+  border:1px solid var(--brass)}
+.banner .go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.field label{font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--ink-2)}
+.field .help{font-size:12.5px;color:var(--muted);line-height:1.45}
+.field input[type=text], .field select{width:100%;font:inherit;font-size:16px;
+  padding:12px 13px;border-radius:10px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink)}
+.field input[type=text]:focus-visible, .field select:focus-visible{
+  outline:2px solid var(--brass);outline-offset:1px}
+.field.done input[type=text]{border-color:var(--good);background:var(--good-soft)}
+a{color:var(--brass);font-weight:650;text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:3px}
+
+.readout{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2);
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.readout .dot{width:9px;height:9px;border-radius:99px;flex:none;background:var(--bad)}
+.readout .dot.ok{background:var(--good)}
+
+.gate{text-align:center;color:var(--muted);font-size:14.5px;line-height:1.6;padding:8px 0}
+.locked{opacity:.55}
+.sub{color:var(--ink-2);margin:8px 0 0;font-size:15.5px}
+
+/* ---------- reading & writing ---------- */
+.sentence{font-family:Spectral,Georgia,serif;font-size:26px;line-height:1.4;
+  margin:6px 0 0;text-wrap:balance}
+.dictate{font-size:13px;color:var(--muted);margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<script>window.__BANK__={"version": "2025", "source": "128 Civics Questions and Answers (2025 version)", "source_url": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf", "retrieved": "2026-08-20", "questions": [{"id": "2025-001", "number": 1, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "What is the form of government of the United States?", "answers": ["Republic", "Constitution-based federal republic", "Representative democracy"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-002", "number": 2, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "What is the supreme law of the land?", "answers": ["(U.S.) Constitution"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-003", "number": 3, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "Name one thing the U.S. Constitution does.", "answers": ["Forms the government", "Defines powers of government", "Defines the parts of government", "Protects the rights of the people"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-004", "number": 4, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "The U.S. Constitution starts with the words “We the People.” What does “We the People” mean?", "answers": ["Self-government", "Popular sovereignty", "Consent of the governed", "People should govern themselves", "(Example of) social contract"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-005", "number": 5, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "How are changes made to the U.S. Constitution?", "answers": ["Amendments", "The amendment process"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-006", "number": 6, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "What does the Bill of Rights protect?", "answers": ["(The basic) rights of Americans", "(The basic) rights of people living in the United States"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-007", "number": 7, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "How many amendments does the U.S. Constitution have?", "answers": ["Twenty-seven (27)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-008", "number": 8, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "Why is the Declaration of Independence important?", "answers": ["It says America is free from British control.", "It says all people are created equal.", "It identifies inherent rights.", "It identifies individual freedoms."], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-009", "number": 9, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "What founding document said the American colonies were free from Britain?", "answers": ["Declaration of Independence"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-010", "number": 10, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "Name two important ideas from the Declaration of Independence and the U.S. Constitution.", "answers": ["Equality", "Liberty", "Social contract", "Natural rights", "Limited government", "Self-government"], "answers_required": 2, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-011", "number": 11, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "The words “Life, Liberty, and the pursuit of Happiness” are in what founding document?", "answers": ["Declaration of Independence"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-012", "number": 12, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "What is the economic system of the United States?", "answers": ["Capitalism", "Free market economy"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-013", "number": 13, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "What is the rule of law?", "answers": ["Everyone must follow the law.", "Leaders must obey the law.", "Government must obey the law.", "No one is above the law."], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-014", "number": 14, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "Many documents influenced the U.S. Constitution. Name one.", "answers": ["Declaration of Independence", "Articles of Confederation", "Federalist Papers", "Anti-Federalist Papers", "Virginia Declaration of Rights", "Fundamental Orders of Connecticut", "Mayflower Compact", "Iroquois Great Law of Peace"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-015", "number": 15, "section": "AMERICAN GOVERNMENT", "subsection": "A: Principles of American Government", "question": "There are three branches of government. Why?", "answers": ["So one part does not become too powerful", "Checks and balances", "Separation of powers"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-016", "number": 16, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Name the three branches of government.", "answers": ["Legislative, executive, and judicial", "Congress, president, and the courts"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-017", "number": 17, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "The President of the United States is in charge of which branch of government?", "answers": ["Executive branch"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-018", "number": 18, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What part of the federal government writes laws?", "answers": ["(U.S.) Congress", "(U.S. or national) legislature", "Legislative branch"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-019", "number": 19, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What are the two parts of the U.S. Congress?", "answers": ["Senate and House (of Representatives)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-020", "number": 20, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Name one power of the U.S. Congress.", "answers": ["Writes laws", "Declares war", "Makes the federal budget"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-021", "number": 21, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "How many U.S. senators are there?", "answers": ["One hundred (100)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-022", "number": 22, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "How long is a term for a U.S. senator?", "answers": ["Six (6) years"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-023", "number": 23, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Who is one of your state’s U.S. senators now?", "answers": ["Answers will vary."], "answers_required": 1, "state_specific": true, "volatile": true, "senior_65_20": false, "notes": "District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. senators."}, {"id": "2025-024", "number": 24, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "How many voting members are in the House of Representatives?", "answers": ["Four hundred thirty-five (435)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-025", "number": 25, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "How long is a term for a member of the House of Representatives?", "answers": ["Two (2) years"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-026", "number": 26, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Why do U.S. representatives serve shorter terms than U.S. senators?", "answers": ["To more closely follow public opinion"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-027", "number": 27, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "How many senators does each state have?", "answers": ["Two (2)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-028", "number": 28, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Why does each state have two senators?", "answers": ["Equal representation (for small states)", "The Great Compromise (Connecticut Compromise)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-029", "number": 29, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Name your U.S. representative.", "answers": ["Answers will vary."], "answers_required": 1, "state_specific": true, "volatile": true, "senior_65_20": false, "notes": "Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner. Also acceptable is any statement that the territory has no (voting) representatives in Congress."}, {"id": "2025-030", "number": 30, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What is the name of the Speaker of the House of Representatives now?", "answers": ["Visit uscis.gov/citizenship/testupdates for the name of the Speaker of the House of Representatives."], "answers_required": 1, "state_specific": false, "volatile": true, "senior_65_20": true}, {"id": "2025-031", "number": 31, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Who does a U.S. senator represent?", "answers": ["Citizens of their state", "People of their state"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-032", "number": 32, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Who elects U.S. senators?", "answers": ["Citizens from their state"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-033", "number": 33, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Who does a member of the House of Representatives represent?", "answers": ["Citizens in their (congressional) district", "Citizens in their district", "People from their (congressional) district", "People in their district"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-034", "number": 34, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Who elects members of the House of Representatives?", "answers": ["Citizens from their (congressional) district"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-035", "number": 35, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Some states have more representatives than other states. Why?", "answers": ["(Because of) the state’s population", "(Because) they have more people", "(Because) some states have more people"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-036", "number": 36, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "The President of the United States is elected for how many years?", "answers": ["Four (4) years"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-037", "number": 37, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "The President of the United States can serve only two terms. Why?", "answers": ["(Because of) the 22nd Amendment", "To keep the president from becoming too powerful"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-038", "number": 38, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What is the name of the President of the United States now?", "answers": ["Visit uscis.gov/citizenship/testupdates for the name of the President of the United States."], "answers_required": 1, "state_specific": false, "volatile": true, "senior_65_20": true}, {"id": "2025-039", "number": 39, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What is the name of the Vice President of the United States now?", "answers": ["Visit uscis.gov/citizenship/testupdates for the name of the Vice President of the United States."], "answers_required": 1, "state_specific": false, "volatile": true, "senior_65_20": true}, {"id": "2025-040", "number": 40, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "If the president can no longer serve, who becomes president?", "answers": ["The Vice President (of the United States)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-041", "number": 41, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Name one power of the president.", "answers": ["Signs bills into law", "Vetoes bills", "Enforces laws", "Commander in Chief (of the military)", "Chief diplomat", "Appoints federal judges"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-042", "number": 42, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Who is Commander in Chief of the U.S. military?", "answers": ["The President (of the United States)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-043", "number": 43, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Who signs bills to become laws?", "answers": ["The President (of the United States)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-044", "number": 44, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Who vetoes bills?", "answers": ["The President (of the United States)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-045", "number": 45, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Who appoints federal judges?", "answers": ["The President (of the United States)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-046", "number": 46, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "The executive branch has many parts. Name one.", "answers": ["President (of the United States)", "Cabinet", "Federal departments and agencies"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-047", "number": 47, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What does the President’s Cabinet do?", "answers": ["Advises the President (of the United States)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-048", "number": 48, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What are two Cabinet-level positions?", "answers": ["Attorney General", "Secretary of Agriculture", "Secretary of Commerce", "Secretary of Education", "Secretary of Energy", "Secretary of Health and Human Services", "Secretary of Homeland Security", "Secretary of Housing and Urban Development", "Secretary of the Interior", "Secretary of Labor", "Secretary of State", "Secretary of Transportation", "Secretary of the Treasury", "Secretary of Veterans Affairs", "Secretary of War (Defense)", "Vice-President", "Administrator of the Environmental Protection Agency", "Administrator of the Small Business Administration", "Director of the Central Intelligence Agency", "Director of the Office of Management and Budget", "Director of National Intelligence", "United States Trade Representative"], "answers_required": 2, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-049", "number": 49, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Why is the Electoral College important?", "answers": ["It decides who is elected president.", "It provides a compromise between the popular election of the president and congressional selection."], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-050", "number": 50, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What is one part of the judicial branch?", "answers": ["Supreme Court", "Federal Courts"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-051", "number": 51, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What does the judicial branch do?", "answers": ["Reviews laws", "Explains laws", "Resolves disputes (disagreements) about the law", "Decides if a law goes against the (U.S.) Constitution"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-052", "number": 52, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What is the highest court in the United States?", "answers": ["Supreme Court"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-053", "number": 53, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "How many seats are on the Supreme Court?", "answers": ["Nine (9)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-054", "number": 54, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "How many Supreme Court justices are usually needed to decide a case?", "answers": ["Five (5)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-055", "number": 55, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "How long do Supreme Court justices serve?", "answers": ["(For) life", "Lifetime appointment", "(Until) retirement"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-056", "number": 56, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Supreme Court justices serve for life. Why?", "answers": ["To be independent (of politics)", "To limit outside (political) influence"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-057", "number": 57, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Who is the Chief Justice of the United States now?", "answers": ["Visit uscis.gov/citizenship/testupdates for the name of the Chief Justice of the United States."], "answers_required": 1, "state_specific": false, "volatile": true, "senior_65_20": false}, {"id": "2025-058", "number": 58, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Name one power that is only for the federal government.", "answers": ["Print paper money", "Mint coins", "Declare war", "Create an army", "Make treaties", "Set foreign policy"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-059", "number": 59, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Name one power that is only for the states.", "answers": ["Provide schooling and education", "Provide protection (police)", "Provide safety (fire departments)", "Give a driver’s license", "Approve zoning and land use"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-060", "number": 60, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What is the purpose of the 10th Amendment?", "answers": ["(It states that the) powers not given to the federal government belong to the states or to the people."], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-061", "number": 61, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "Who is the governor of your state now?", "answers": ["Answers will vary."], "answers_required": 1, "state_specific": true, "volatile": true, "senior_65_20": true, "notes": "District of Columbia residents should answer that D.C. does not have a governor."}, {"id": "2025-062", "number": 62, "section": "AMERICAN GOVERNMENT", "subsection": "B: System of Government", "question": "What is the capital of your state?", "answers": ["Answers will vary."], "answers_required": 1, "state_specific": true, "volatile": false, "senior_65_20": false, "notes": "District of Columbia residents should answer that D.C. is not a state and does not have a capital. Residents of U.S. territories should name the capital of the territory."}, {"id": "2025-063", "number": 63, "section": "AMERICAN GOVERNMENT", "subsection": "C: Rights and Responsibilities", "question": "There are four amendments to the U.S. Constitution about who can vote. Describe one of them.", "answers": ["Citizens eighteen (18) and older (can vote).", "You don’t have to pay (a poll tax) to vote.", "Any citizen can vote. (Women and men can vote.)", "A male citizen of any race (can vote)."], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-064", "number": 64, "section": "AMERICAN GOVERNMENT", "subsection": "C: Rights and Responsibilities", "question": "Who can vote in federal elections, run for federal office, and serve on a jury in the United States?", "answers": ["Citizens", "Citizens of the United States", "U.S. citizens"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-065", "number": 65, "section": "AMERICAN GOVERNMENT", "subsection": "C: Rights and Responsibilities", "question": "What are three rights of everyone living in the United States?", "answers": ["Freedom of expression", "Freedom of speech", "Freedom of assembly", "Freedom to petition the government", "Freedom of religion", "The right to bear arms"], "answers_required": 3, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-066", "number": 66, "section": "AMERICAN GOVERNMENT", "subsection": "C: Rights and Responsibilities", "question": "What do we show loyalty to when we say the Pledge of Allegiance?", "answers": ["The United States", "The flag"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-067", "number": 67, "section": "AMERICAN GOVERNMENT", "subsection": "C: Rights and Responsibilities", "question": "Name two promises that new citizens make in the Oath of Allegiance.", "answers": ["Give up loyalty to other countries", "Defend the (U.S.) Constitution", "Obey the laws of the United States", "Serve in the military (if needed)", "Serve (help, do important work for) the nation (if needed)", "Be loyal to the United States"], "answers_required": 2, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-068", "number": 68, "section": "AMERICAN GOVERNMENT", "subsection": "C: Rights and Responsibilities", "question": "How can people become United States citizens?", "answers": ["Be born in the United States, under the conditions set by the 14th Amendment", "Naturalize", "Derive citizenship (under conditions set by Congress)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-069", "number": 69, "section": "AMERICAN GOVERNMENT", "subsection": "C: Rights and Responsibilities", "question": "What are two examples of civic participation in the United States?", "answers": ["Vote", "Run for office", "Join a political party", "Help with a campaign", "Join a civic group", "Join a community group", "Give an elected official your opinion (on an issue)", "Contact elected officials", "Support or oppose an issue or policy", "Write to a newspaper"], "answers_required": 2, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-070", "number": 70, "section": "AMERICAN GOVERNMENT", "subsection": "C: Rights and Responsibilities", "question": "What is one way Americans can serve their country?", "answers": ["Vote", "Pay taxes", "Obey the law", "Serve in the military", "Run for office", "Work for local, state, or federal government"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-071", "number": 71, "section": "AMERICAN GOVERNMENT", "subsection": "C: Rights and Responsibilities", "question": "Why is it important to pay federal taxes?", "answers": ["Required by law", "All people pay to fund the federal government", "Required by the (U.S.) Constitution (16th Amendment)", "Civic duty"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-072", "number": 72, "section": "AMERICAN GOVERNMENT", "subsection": "C: Rights and Responsibilities", "question": "It is important for all men age 18 through 25 to register for the Selective Service. Name one reason why.", "answers": ["Required by law", "Civic duty", "Makes the draft fair, if needed"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-073", "number": 73, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "The colonists came to America for many reasons. Name one.", "answers": ["Freedom", "Political liberty", "Religious freedom", "Economic opportunity", "Escape persecution"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-074", "number": 74, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "Who lived in America before the Europeans arrived?", "answers": ["American Indians", "Native Americans"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-075", "number": 75, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "What group of people was taken and sold as slaves?", "answers": ["Africans", "People from Africa"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-076", "number": 76, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "What war did the Americans fight to win independence from Britain?", "answers": ["American Revolution", "The (American) Revolutionary War", "War for (American) Independence"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-077", "number": 77, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "Name one reason why the Americans declared independence from Britain.", "answers": ["High taxes", "Taxation without representation", "British soldiers stayed in Americans’ houses (boarding, quartering)", "They did not have self-government", "Boston Massacre", "Boston Tea Party (Tea Act)", "Stamp Act", "Sugar Act", "Townshend Acts", "Intolerable (Coercive) Acts"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-078", "number": 78, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "Who wrote the Declaration of Independence?", "answers": ["(Thomas) Jefferson"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-079", "number": 79, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "When was the Declaration of Independence adopted?", "answers": ["July 4, 1776"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-080", "number": 80, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "The American Revolution had many important events. Name one.", "answers": ["(Battle of) Bunker Hill", "Declaration of Independence", "Washington Crossing the Delaware (Battle of Trenton)", "(Battle of) Saratoga", "Valley Forge (Encampment)", "(Battle of) Yorktown (British surrender at Yorktown)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-081", "number": 81, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "There were 13 original states. Name five.", "answers": ["New Hampshire", "Massachusetts", "Rhode Island", "Connecticut", "New York", "New Jersey", "Pennsylvania", "Delaware", "Maryland", "Virginia", "North Carolina", "South Carolina", "Georgia"], "answers_required": 5, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-082", "number": 82, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "What founding document was written in 1787?", "answers": ["(U.S.) Constitution"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-083", "number": 83, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.", "answers": ["(James) Madison", "(Alexander) Hamilton", "(John) Jay", "Publius"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-084", "number": 84, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "Why were the Federalist Papers important?", "answers": ["They helped people understand the (U.S.) Constitution.", "They supported passing the (U.S.) Constitution."], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-085", "number": 85, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "Benjamin Franklin is famous for many things. Name one.", "answers": ["Founded the first free public libraries", "First Postmaster General of the United States", "Helped write the Declaration of Independence", "Inventor", "U.S. diplomat"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-086", "number": 86, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "George Washington is famous for many things. Name one.", "answers": ["“Father of Our Country”", "First president of the United States", "General of the Continental Army", "President of the Constitutional Convention"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-087", "number": 87, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "Thomas Jefferson is famous for many things. Name one.", "answers": ["Writer of the Declaration of Independence", "Third president of the United States", "Doubled the size of the United States (Louisiana Purchase)", "First Secretary of State", "Founded the University of Virginia", "Writer of the Virginia Statute on Religious Freedom"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-088", "number": 88, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "James Madison is famous for many things. Name one.", "answers": ["“Father of the Constitution”", "Fourth president of the United States", "President during the War of 1812", "One of the writers of the Federalist Papers"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-089", "number": 89, "section": "AMERICAN HISTORY", "subsection": "A: Colonial Period and Independence", "question": "Alexander Hamilton is famous for many things. Name one.", "answers": ["First Secretary of the Treasury", "One of the writers of the Federalist Papers", "Helped establish the First Bank of the United States", "Aide to General George Washington", "Member of the Continental Congress"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-090", "number": 90, "section": "AMERICAN HISTORY", "subsection": "B: 1800s", "question": "What territory did the United States buy from France in 1803?", "answers": ["Louisiana Territory", "Louisiana"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-091", "number": 91, "section": "AMERICAN HISTORY", "subsection": "B: 1800s", "question": "Name one war fought by the United States in the 1800s.", "answers": ["War of 1812", "Mexican-American War", "Civil War", "Spanish-American War"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-092", "number": 92, "section": "AMERICAN HISTORY", "subsection": "B: 1800s", "question": "Name the U.S. war between the North and the South.", "answers": ["The Civil War"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-093", "number": 93, "section": "AMERICAN HISTORY", "subsection": "B: 1800s", "question": "The Civil War had many important events. Name one.", "answers": ["(Battle of) Fort Sumter", "Emancipation Proclamation", "(Battle of) Vicksburg", "(Battle of) Gettysburg", "Sherman’s March", "(Surrender at) Appomattox", "(Battle of) Antietam/Sharpsburg", "Lincoln was assassinated."], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-094", "number": 94, "section": "AMERICAN HISTORY", "subsection": "B: 1800s", "question": "Abraham Lincoln is famous for many things. Name one.", "answers": ["Freed the slaves (Emancipation Proclamation)", "Saved (or preserved) the Union", "Led the United States during the Civil War", "16th president of the United States", "Delivered the Gettysburg Address"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-095", "number": 95, "section": "AMERICAN HISTORY", "subsection": "B: 1800s", "question": "What did the Emancipation Proclamation do?", "answers": ["Freed the slaves", "Freed slaves in the Confederacy", "Freed slaves in the Confederate states", "Freed slaves in most Southern states"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-096", "number": 96, "section": "AMERICAN HISTORY", "subsection": "B: 1800s", "question": "What U.S. war ended slavery?", "answers": ["The Civil War"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-097", "number": 97, "section": "AMERICAN HISTORY", "subsection": "B: 1800s", "question": "What amendment says all persons born or naturalized in the United States, and subject to the jurisdiction thereof, are U.S. citizens?", "answers": ["14th Amendment"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-098", "number": 98, "section": "AMERICAN HISTORY", "subsection": "B: 1800s", "question": "When did all men get the right to vote?", "answers": ["After the Civil War", "During Reconstruction", "(With the) 15th Amendment", "1870"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-099", "number": 99, "section": "AMERICAN HISTORY", "subsection": "B: 1800s", "question": "Name one leader of the women’s rights movement in the 1800s.", "answers": ["Susan B. Anthony", "Elizabeth Cady Stanton", "Sojourner Truth", "Harriet Tubman", "Lucretia Mott", "Lucy Stone"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-100", "number": 100, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Name one war fought by the United States in the 1900s.", "answers": ["World War I", "World War II", "Korean War", "Vietnam War", "(Persian) Gulf War"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-101", "number": 101, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Why did the United States enter World War I?", "answers": ["Because Germany attacked U.S. (civilian) ships", "To support the Allied Powers (England, France, Italy, and Russia)", "To oppose the Central Powers (Germany, Austria-Hungary, the Ottoman Empire, and Bulgaria)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-102", "number": 102, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "When did all women get the right to vote?", "answers": ["1920", "After World War I", "(With the) 19th Amendment"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-103", "number": 103, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "What was the Great Depression?", "answers": ["Longest economic recession in modern history"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-104", "number": 104, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "When did the Great Depression start?", "answers": ["The Great Crash (1929)", "Stock market crash of 1929"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-105", "number": 105, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Who was president during the Great Depression and World War II?", "answers": ["(Franklin) Roosevelt"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-106", "number": 106, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Why did the United States enter World War II?", "answers": ["(Bombing of) Pearl Harbor", "Japanese attacked Pearl Harbor", "To support the Allied Powers (England, France, and Russia)", "To oppose the Axis Powers (Germany, Italy, and Japan)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-107", "number": 107, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Dwight Eisenhower is famous for many things. Name one.", "answers": ["General during World War II", "President at the end of (during) the Korean War", "34th president of the United States", "Signed the Federal-Aid Highway Act of 1956 (Created the Interstate System)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-108", "number": 108, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Who was the United States’ main rival during the Cold War?", "answers": ["Soviet Union", "USSR", "Russia"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-109", "number": 109, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "During the Cold War, what was one main concern of the United States?", "answers": ["Communism", "Nuclear war"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-110", "number": 110, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Why did the United States enter the Korean War?", "answers": ["To stop the spread of communism"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-111", "number": 111, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Why did the United States enter the Vietnam War?", "answers": ["To stop the spread of communism"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-112", "number": 112, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "What did the civil rights movement do?", "answers": ["Fought to end racial discrimination"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-113", "number": 113, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Martin Luther King, Jr. is famous for many things. Name one.", "answers": ["Fought for civil rights", "Worked for equality for all Americans", "Worked to ensure that people would “not be judged by the color of their skin, but by the content of their character”"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-114", "number": 114, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Why did the United States enter the Persian Gulf War?", "answers": ["To force the Iraqi military from Kuwait"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-115", "number": 115, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "What major event happened on September 11, 2001 in the United States?", "answers": ["Terrorists attacked the United States", "Terrorists took over two planes and crashed them into the World Trade Center in New York City", "Terrorists took over a plane and crashed into the Pentagon in Arlington, Virginia", "Terrorists took over a plane originally aimed at Washington, D.C., and crashed in a field in Pennsylvania"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-116", "number": 116, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Name one U.S. military conflict after the September 11, 2001 attacks.", "answers": ["(Global) War on Terror", "War in Afghanistan", "War in Iraq"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-117", "number": 117, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Name one American Indian tribe in the United States.", "answers": ["Apache", "Blackfeet", "Cayuga", "Cherokee", "Cheyenne", "Chippewa", "Choctaw", "Creek", "Crow", "Hopi", "Huron", "Inupiat", "Lakota", "Mohawk", "Mohegan", "Navajo", "Oneida", "Onondaga", "Pueblo", "Seminole", "Seneca", "Shawnee", "Sioux", "Teton", "Tuscarora"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false, "notes": "For a complete list of tribes, please visit bia.gov."}, {"id": "2025-118", "number": 118, "section": "AMERICAN HISTORY", "subsection": "C: Recent American History and Other Important Historical Information", "question": "Name one example of an American innovation.", "answers": ["Light bulb", "Automobile (cars, internal combustion engine)", "Skyscrapers", "Airplane", "Assembly line", "Landing on the moon", "Integrated circuit (IC)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-119", "number": 119, "section": "SYMBOLS AND HOLIDAYS", "subsection": "A: Symbols", "question": "What is the capital of the United States?", "answers": ["Washington, D.C."], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-120", "number": 120, "section": "SYMBOLS AND HOLIDAYS", "subsection": "A: Symbols", "question": "Where is the Statue of Liberty?", "answers": ["New York (Harbor)", "Liberty Island"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false, "notes": "Also acceptable are New Jersey, near New York City, and on the Hudson (River)."}, {"id": "2025-121", "number": 121, "section": "SYMBOLS AND HOLIDAYS", "subsection": "A: Symbols", "question": "Why does the flag have 13 stripes?", "answers": ["(Because there were) 13 original colonies", "(Because the stripes) represent the original colonies"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-122", "number": 122, "section": "SYMBOLS AND HOLIDAYS", "subsection": "A: Symbols", "question": "Why does the flag have 50 stars?", "answers": ["(Because there is) one star for each state", "(Because) each star represents a state", "(Because there are) 50 states"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-123", "number": 123, "section": "SYMBOLS AND HOLIDAYS", "subsection": "A: Symbols", "question": "What is the name of the national anthem?", "answers": ["The Star-Spangled Banner"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-124", "number": 124, "section": "SYMBOLS AND HOLIDAYS", "subsection": "A: Symbols", "question": "The Nation’s first motto was “E Pluribus Unum.” What does that mean?", "answers": ["Out of many, one", "We all become one"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-125", "number": 125, "section": "SYMBOLS AND HOLIDAYS", "subsection": "B: Holidays", "question": "What is Independence Day?", "answers": ["A holiday to celebrate U.S. independence (from Britain)", "The country’s birthday"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-126", "number": 126, "section": "SYMBOLS AND HOLIDAYS", "subsection": "B: Holidays", "question": "Name three national U.S. holidays.", "answers": ["New Year’s Day", "Martin Luther King, Jr. Day", "Presidents Day (Washington’s Birthday)", "Memorial Day", "Juneteenth", "Independence Day", "Labor Day", "Columbus Day", "Veterans Day", "Thanksgiving Day", "Christmas Day"], "answers_required": 3, "state_specific": false, "volatile": false, "senior_65_20": true}, {"id": "2025-127", "number": 127, "section": "SYMBOLS AND HOLIDAYS", "subsection": "B: Holidays", "question": "What is Memorial Day?", "answers": ["A holiday to honor soldiers who died in military service"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}, {"id": "2025-128", "number": 128, "section": "SYMBOLS AND HOLIDAYS", "subsection": "B: Holidays", "question": "What is Veterans Day?", "answers": ["A holiday to honor people in the (U.S.) military", "A holiday to honor people who have served (in the U.S. military)"], "answers_required": 1, "state_specific": false, "volatile": false, "senior_65_20": false}]};</script>
+<script>window.__STATES__={"version": "2025", "updated": "2026-08-20", "about": "Resolves the four state-specific questions (23 senator, 29 representative, 61 governor, 62 capital) for the place the user selects. Capitals, senator counts and the USCIS caveats for D.C. and the territories are stable facts and are bundled here. The PEOPLE - senators, representative, governor - are NOT bundled: they change with every election, and a stale name in a study app is worse than no name. The app asks the user for them once and stores the answer on the device. See data/README.md.", "caveats": {"23": "District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. senators.", "29": "Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner. Also acceptable is any statement that the territory has no (voting) representatives in Congress.", "61": "District of Columbia residents should answer that D.C. does not have a governor.", "62": "District of Columbia residents should answer that D.C. is not a state and does not have a capital. Residents of U.S. territories should name the capital of the territory."}, "places": [{"code": "AL", "name": "Alabama", "kind": "state", "capital": "Montgomery", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "AK", "name": "Alaska", "kind": "state", "capital": "Juneau", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "AZ", "name": "Arizona", "kind": "state", "capital": "Phoenix", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "AR", "name": "Arkansas", "kind": "state", "capital": "Little Rock", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "CA", "name": "California", "kind": "state", "capital": "Sacramento", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "CO", "name": "Colorado", "kind": "state", "capital": "Denver", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "CT", "name": "Connecticut", "kind": "state", "capital": "Hartford", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "DE", "name": "Delaware", "kind": "state", "capital": "Dover", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "FL", "name": "Florida", "kind": "state", "capital": "Tallahassee", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "GA", "name": "Georgia", "kind": "state", "capital": "Atlanta", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "HI", "name": "Hawaii", "kind": "state", "capital": "Honolulu", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "ID", "name": "Idaho", "kind": "state", "capital": "Boise", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "IL", "name": "Illinois", "kind": "state", "capital": "Springfield", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "IN", "name": "Indiana", "kind": "state", "capital": "Indianapolis", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "IA", "name": "Iowa", "kind": "state", "capital": "Des Moines", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "KS", "name": "Kansas", "kind": "state", "capital": "Topeka", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "KY", "name": "Kentucky", "kind": "state", "capital": "Frankfort", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "LA", "name": "Louisiana", "kind": "state", "capital": "Baton Rouge", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "ME", "name": "Maine", "kind": "state", "capital": "Augusta", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "MD", "name": "Maryland", "kind": "state", "capital": "Annapolis", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "MA", "name": "Massachusetts", "kind": "state", "capital": "Boston", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "MI", "name": "Michigan", "kind": "state", "capital": "Lansing", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "MN", "name": "Minnesota", "kind": "state", "capital": "Saint Paul", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "MS", "name": "Mississippi", "kind": "state", "capital": "Jackson", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "MO", "name": "Missouri", "kind": "state", "capital": "Jefferson City", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "MT", "name": "Montana", "kind": "state", "capital": "Helena", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "NE", "name": "Nebraska", "kind": "state", "capital": "Lincoln", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "NV", "name": "Nevada", "kind": "state", "capital": "Carson City", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "NH", "name": "New Hampshire", "kind": "state", "capital": "Concord", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "NJ", "name": "New Jersey", "kind": "state", "capital": "Trenton", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "NM", "name": "New Mexico", "kind": "state", "capital": "Santa Fe", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "NY", "name": "New York", "kind": "state", "capital": "Albany", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "NC", "name": "North Carolina", "kind": "state", "capital": "Raleigh", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "ND", "name": "North Dakota", "kind": "state", "capital": "Bismarck", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "OH", "name": "Ohio", "kind": "state", "capital": "Columbus", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "OK", "name": "Oklahoma", "kind": "state", "capital": "Oklahoma City", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "OR", "name": "Oregon", "kind": "state", "capital": "Salem", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "PA", "name": "Pennsylvania", "kind": "state", "capital": "Harrisburg", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "RI", "name": "Rhode Island", "kind": "state", "capital": "Providence", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "SC", "name": "South Carolina", "kind": "state", "capital": "Columbia", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "SD", "name": "South Dakota", "kind": "state", "capital": "Pierre", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "TN", "name": "Tennessee", "kind": "state", "capital": "Nashville", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "TX", "name": "Texas", "kind": "state", "capital": "Austin", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "UT", "name": "Utah", "kind": "state", "capital": "Salt Lake City", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "VT", "name": "Vermont", "kind": "state", "capital": "Montpelier", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "VA", "name": "Virginia", "kind": "state", "capital": "Richmond", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "WA", "name": "Washington", "kind": "state", "capital": "Olympia", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "WV", "name": "West Virginia", "kind": "state", "capital": "Charleston", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "WI", "name": "Wisconsin", "kind": "state", "capital": "Madison", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "WY", "name": "Wyoming", "kind": "state", "capital": "Cheyenne", "senators": 2, "has_governor": true, "house_seat_title": "U.S. representative"}, {"code": "DC", "name": "District of Columbia", "kind": "district", "capital": null, "senators": 0, "has_governor": false, "house_seat_title": "Delegate to the House of Representatives", "fixed_answers": {"23": "D.C. has no U.S. senators.", "61": "D.C. does not have a governor.", "62": "D.C. is not a state and does not have a capital."}}, {"code": "PR", "name": "Puerto Rico", "kind": "territory", "capital": "San Juan", "senators": 0, "has_governor": true, "house_seat_title": "Resident Commissioner", "fixed_answers": {"23": "Puerto Rico has no U.S. senators."}}, {"code": "GU", "name": "Guam", "kind": "territory", "capital": "Hagatna (Agana)", "senators": 0, "has_governor": true, "house_seat_title": "Delegate to the House of Representatives", "fixed_answers": {"23": "Guam has no U.S. senators."}}, {"code": "VI", "name": "U.S. Virgin Islands", "kind": "territory", "capital": "Charlotte Amalie", "senators": 0, "has_governor": true, "house_seat_title": "Delegate to the House of Representatives", "fixed_answers": {"23": "U.S. Virgin Islands has no U.S. senators."}}, {"code": "AS", "name": "American Samoa", "kind": "territory", "capital": "Pago Pago", "senators": 0, "has_governor": true, "house_seat_title": "Delegate to the House of Representatives", "fixed_answers": {"23": "American Samoa has no U.S. senators."}}, {"code": "MP", "name": "Northern Mariana Islands", "kind": "territory", "capital": "Saipan", "senators": 0, "has_governor": true, "house_seat_title": "Delegate to the House of Representatives", "fixed_answers": {"23": "Northern Mariana Islands has no U.S. senators."}}]};</script>
+<script>window.__VOCAB__={"version": "M-715 (01/10)", "updated": null, "source": "USCIS reading and writing vocabulary for the naturalization test (M-715). Public domain.", "status": "EMPTY — not yet sourced. See data/README.md. The app hides the Reading & writing tab until reading.words and writing.words are populated.", "reading": {"words": {"people": [], "civics": [], "places": [], "holidays": [], "question_words": [], "verbs": [], "other": []}, "sentences": []}, "writing": {"words": {"people": [], "civics": [], "places": [], "months": [], "holidays": [], "verbs": [], "other": []}, "sentences": []}};</script>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg class="seal" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="none" stroke="var(--brass)" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="13.5" fill="none" stroke="var(--brass)" stroke-width="1" opacity=".55"/>
+      <path d="M20 11.5l2.3 4.9 5.2.7-3.8 3.8.95 5.3L20 23.7l-4.65 2.5.95-5.3-3.8-3.8 5.2-.7z"
+            fill="var(--brass)"/>
+    </svg>
+    <h1>CitizenPrep</h1>
+    <span class="tag">2025 civics test &middot; 128 questions</span>
+  </div>
+  <nav class="modes" role="tablist" aria-label="Study mode" id="tabs"></nav>
+</header>
+
+<main id="view"></main>
+
+<footer>
+  Questions from the official USCIS <em>128 Civics Questions and Answers (2025 version)</em>.
+  <span id="foot-state"></span>
+</footer>
+</div>
+
+<script>
+const BANK   = window.__BANK__;
+const STATES = window.__STATES__;
+const VOCAB  = window.__VOCAB__;
+const ALL    = BANK.questions;
+
+const el  = document.getElementById('view');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ================= profile =================
+   The eight questions whose answer is a person or a place depend on who and
+   where you are, and they change with every election. Nothing about them is
+   in the USCIS question list, so the app asks once and keeps the answer on
+   this device. Nothing is sent anywhere. */
+
+const KEY = 'citizenprep.profile.v1';
+const PEOPLE = [
+  { k:'senator1',      q:23, label:'One of your U.S. senators', short:'a senator',
+    help:'Either senator is accepted. Look yours up at senate.gov/senators.',
+    link:'https://www.senate.gov/senators/senators-contact.htm' },
+  { k:'senator2',      q:23, label:'Your other U.S. senator', short:'second senator', optional:true,
+    help:'Optional — filling both just gives you two accepted answers.' },
+  { k:'representative',q:29, label:'Your U.S. representative', short:'representative',
+    help:'Depends on your address, not just your state. Find yours by ZIP code.',
+    link:'https://www.house.gov/representatives/find-your-representative' },
+  { k:'governor',      q:61, label:'Your governor', short:'governor',
+    help:'The governor of your state right now.',
+    link:'https://www.usa.gov/state-governments' },
+  { k:'president',     q:38, label:'President of the United States', short:'President',
+    help:'USCIS publishes the current officeholders on its test updates page.',
+    link:'https://www.uscis.gov/citizenship/testupdates' },
+  { k:'vice_president',q:39, label:'Vice President of the United States', short:'Vice President' },
+  { k:'speaker',       q:30, label:'Speaker of the House', short:'Speaker' },
+  { k:'chief_justice', q:57, label:'Chief Justice of the United States', short:'Chief Justice' },
+];
+
+let P = { place:'NY', people:{}, senior:false };
+try { const s = localStorage.getItem(KEY); if (s) P = Object.assign(P, JSON.parse(s)); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+
+const place = () => STATES.places.find(p => p.code === P.place) || STATES.places[0];
+const val   = k => (P.people[k] || '').trim();
+
+/* Resolve a question against the profile. Returns the accepted answers, or an
+   empty array when the profile cannot answer it yet. */
+function resolve(q) {
+  const pl = place(), fixed = pl.fixed_answers || {};
+
+  if (q.number === 62) {                                    // state capital
+    return fixed['62'] ? [fixed['62']] : (pl.capital ? [pl.capital] : []);
+  }
+  if (q.number === 23) {                                    // U.S. senator
+    if (fixed['23']) return [fixed['23']];
+    return [val('senator1'), val('senator2')].filter(Boolean);
+  }
+  if (q.number === 61) {                                    // governor
+    if (fixed['61']) return [fixed['61']];
+    return [val('governor')].filter(Boolean);
+  }
+  if (q.number === 29) {                                    // representative
+    const out = [val('representative')].filter(Boolean);
+    if (pl.senators === 0)
+      out.push(pl.name + ' has no voting representatives in Congress.');
+    return out;
+  }
+  const m = PEOPLE.find(p => p.q === q.number);             // 30, 38, 39, 57
+  if (m) return [val(m.k)].filter(Boolean);
+
+  return q.answers;                                         // ordinary question
+}
+const personal  = q => q.state_specific || q.volatile;
+const answered  = q => resolve(q).length > 0;
+const pool      = () => ALL.filter(answered);
+const remaining = () => ALL.filter(q => !answered(q));
+
+/* Which profile fields the selected place actually asks for. D.C. and the
+   territories have no senators and no governor, so those drop out. */
+function fields() {
+  const pl = place(), fixed = pl.fixed_answers || {};
+  return PEOPLE.filter(p => {
+    if (p.q === 23 && (fixed['23'] || pl.senators === 0)) return false;
+    if (p.q === 61 && fixed['61']) return false;
+    return true;
+  }).map(p => {
+    // D.C. and the territories send a Delegate or Resident Commissioner
+    // instead of a representative. USCIS accepts either that name or a
+    // statement that the place has none, so the field becomes optional.
+    if (p.q === 29 && pl.senators === 0)
+      return Object.assign({}, p, {
+        label: 'Your ' + pl.house_seat_title, optional: true,
+        help: pl.name + ' has no voting representative. Naming your '
+              + pl.house_seat_title + ' is also accepted.', link: p.link });
+    return p;
+  });
+}
+const needed  = () => fields().filter(p => !p.optional);
+const missing = () => needed().filter(p => !val(p.k));
+
+/* ================= chrome ================= */
+const VOCAB_READY = !!(VOCAB && VOCAB.reading && VOCAB.reading.sentences
+                       && VOCAB.reading.sentences.length);
+const TABS = [
+  ['test',  'Test'],
+  ['cards', 'Cards'],
+  ['all',   'Browse'],
+].concat(VOCAB_READY ? [['rw', 'Read']] : [])
+ .concat([['setup', 'Setup']]);
+
+let mode = 'test';
+function drawTabs() {
+  document.getElementById('tabs').innerHTML = TABS.map(([k, label]) =>
+    `<button role="tab" aria-selected="${k === mode}" onclick="setMode('${k}')">${label}${
+      k === 'setup' && missing().length ? ' <span class="star">&bull;</span>' : ''}</button>`).join('');
+}
+function setMode(m) {
+  mode = m;
+  drawTabs();
+  window.scrollTo(0, 0);
+  ({ test:testHome, cards:cardsView, all:allView, rw:rwView, setup:setupView }[m])();
+}
+
+function footNote() {
+  const left = remaining().length;
+  document.getElementById('foot-state').innerHTML = left
+    ? `<br><br><strong>${left}</strong> of ${ALL.length} questions are waiting on
+       <a href="#" onclick="setMode('setup');return false">Setup</a> &mdash; their answer is a
+       person or a place, so no question list can supply it.`
+    : `<br><br>All ${ALL.length} questions are live, including the eight that depend on
+       your state and on who holds office.`;
+}
+
+/* ================= shared bits ================= */
+function metaChips(q, showNum) {
+  let c = '';
+  if (showNum) c += '<span class="chip plain tnum">Question ' + q.number + '</span>';
+  if (q.answers_required > 1) c += '<span class="chip">Name ' + q.answers_required + '</span>';
+  if (q.senior_65_20) c += '<span class="chip">65/20</span>';
+  if (personal(q)) c += '<span class="chip">Yours</span>';
+  return c;
+}
+function answerList(q) {
+  const answers = resolve(q), many = q.answers_required > 1;
+  if (!answers.length) return `<div class="note">You have not filled this one in yet.
+    <a href="#" onclick="setMode('setup');return false">Open Setup</a>.</div>`;
+  return '<ul class="answers">' + answers.map(a => '<li>' + esc(a) + '</li>').join('') + '</ul>'
+    + (many ? '<div class="note">Give any ' + q.answers_required + ' of these.</div>' : '')
+    + (personal(q) ? '<div class="note">Your answer, from Setup. Check it is still current before your interview.</div>' : '')
+    + (q.notes ? '<div class="note">' + esc(q.notes) + '</div>' : '');
+}
+function setupBanner() {
+  const n = missing().length;
+  if (!n || P.hideBanner) return '';
+  return `<div class="banner"><div>
+    <b>${n} question${n > 1 ? 's' : ''} need${n > 1 ? '' : 's'} your answer</b>
+    Who your senators and governor are, and who holds office now. Those change with
+    every election, so no question list can have them. Two minutes, once.
+    <div class="row" style="margin-top:10px">
+      <button class="go" onclick="setMode('setup')">Fill them in</button>
+      <button class="go ghost" onclick="dismissBanner()">Later</button>
+    </div>
+  </div></div>`;
+}
+function dismissBanner() { P.hideBanner = true; save(); setMode(mode); }
+
+/* ================= practice test ================= */
+let T = null;
+function testHome() {
+  el.innerHTML = `
+  <div class="stack">
+    ${setupBanner()}
+    <div class="card stack">
+      <div>
+        <div class="eyebrow">Oral test</div>
+        <h2 style="font-size:22px;margin-top:6px">Practice the real thing</h2>
+        <p class="sub">The officer asks questions one at a time and stops as soon as you have
+          passed or failed. Say your answer out loud, then check it and mark yourself.</p>
+      </div>
+      <div class="rules" id="rules"></div>
+      <label class="toggle">
+        <input type="checkbox" id="senior" ${P.senior ? 'checked' : ''} onchange="setSenior(this.checked)">
+        <span><strong>65/20 special consideration</strong>
+          <small>65 or older with 20+ years as a permanent resident. Study only the 20 starred
+          questions, answer 10, need 6 correct.</small></span>
+      </label>
+      <button class="btn primary wide" onclick="startTest()">Start practice test</button>
+      <p class="gate" id="poolnote"></p>
+    </div>
+  </div>`;
+  renderRules();
+  footNote();
+}
+function setSenior(v) { P.senior = v; save(); renderRules(); }
+function testConfig() {
+  const p = pool();
+  return P.senior
+    ? { pool: p.filter(q => q.senior_65_20), ask: 10, pass: 6,  fail: 5 }
+    : { pool: p,                             ask: 20, pass: 12, fail: 9 };
+}
+function renderRules() {
+  const c = testConfig();
+  document.getElementById('rules').innerHTML =
+      '<div><b class="tnum">' + c.ask  + '</b><span>Asked</span></div>'
+    + '<div><b class="tnum">' + c.pass + '</b><span>To pass</span></div>'
+    + '<div><b class="tnum">' + c.fail + '</b><span>Wrong = fail</span></div>';
+  const total = P.senior ? ALL.filter(q => q.senior_65_20).length : ALL.length;
+  document.getElementById('poolnote').textContent =
+    'Drawing from ' + c.pool.length + ' of ' + total + ' questions.';
+}
+function startTest() {
+  const c = testConfig();
+  if (c.pool.length < c.ask) {
+    alert('Only ' + c.pool.length + ' questions are ready. Finish Setup to unlock the rest.');
+    return;
+  }
+  T = { cfg: c, qs: shuffle(c.pool).slice(0, c.ask), i: 0, right: 0, wrong: 0, missed: [] };
+  drawQ();
+}
+function drawQ() {
+  const c = T.cfg;
+  if (T.right >= c.pass || T.wrong >= c.fail || T.i >= T.qs.length) return endTest();
+  const q = T.qs[T.i];
+  el.innerHTML = `
+  <div class="card">
+    <div class="scorebar">
+      <span class="pip good">${T.right} correct</span>
+      <span class="pip bad">${T.wrong} wrong</span>
+      <span class="track"><i style="width:${Math.round(T.right / c.pass * 100)}%"></i></span>
+    </div>
+    <div class="qmeta">${metaChips(q, false)}
+      <span class="chip plain tnum">${T.i + 1} of ${T.qs.length}</span></div>
+    <p class="qtext">${esc(q.question)}</p>
+    <div id="reveal"></div>
+    <div class="row wrap" id="controls" style="margin-top:18px">
+      <button class="btn primary wide" onclick="reveal()">Show answer</button>
+    </div>
+  </div>`;
+}
+function reveal() {
+  document.getElementById('reveal').innerHTML = answerList(T.qs[T.i]);
+  document.getElementById('controls').innerHTML =
+      '<button class="btn good half" onclick="mark(true)">I said this</button>'
+    + '<button class="btn bad half" onclick="mark(false)">I missed it</button>';
+}
+function mark(ok) {
+  if (ok) T.right++; else { T.wrong++; T.missed.push(T.qs[T.i]); }
+  T.i++;
+  drawQ();
+}
+function endTest() {
+  const c = T.cfg, passed = T.right >= c.pass;
+  el.innerHTML = `
+  <div class="stack">
+    <div class="card">
+      <div class="verdict">
+        <div class="big ${passed ? 'pass' : 'fail'}">${passed ? 'Pass' : 'Not yet'}</div>
+        <p class="tnum">${T.right} correct &middot; ${T.wrong} wrong &middot; ${c.pass} needed to pass</p>
+      </div>
+    </div>
+    ${T.missed.length ? `<div class="card">
+      <div class="eyebrow">Review &mdash; ${T.missed.length} missed</div>
+      ${T.missed.map(q => `<details class="q"><summary><span class="n tnum">${q.number}</span>
+        <span>${esc(q.question)}</span></summary>
+        <div class="body">${answerList(q)}</div></details>`).join('')}
+    </div>` : ''}
+    <button class="btn primary wide" onclick="testHome()">Take another</button>
+  </div>`;
+}
+
+/* ================= flashcards ================= */
+let C = null;
+function cardsView() {
+  const deck = pool();
+  if (!C || C.deck.length !== deck.length) C = { deck: shuffle(deck), i: 0, flipped: false };
+  drawCard();
+}
+function drawCard() {
+  if (!C.deck.length) {
+    el.innerHTML = `<div class="stack">${setupBanner()}
+      <p class="gate">No cards yet.</p></div>`;
+    return;
+  }
+  const q = C.deck[C.i % C.deck.length];
+  el.innerHTML = `
+  <div class="stack">
+    ${setupBanner()}
+    <div class="card flip" onclick="flip()" role="button" tabindex="0"
+         onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();flip()}">
+      <div class="qmeta" style="justify-content:center">${metaChips(q, true)}</div>
+      <p class="qtext">${esc(q.question)}</p>
+      ${C.flipped ? answerList(q) : '<div class="hint">Tap to reveal</div>'}
+    </div>
+    <div class="row">
+      <button class="btn half" onclick="step(-1)">Previous</button>
+      <button class="btn half primary" onclick="step(1)">Next</button>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin:0" class="tnum">
+      ${(C.i % C.deck.length) + 1} of ${C.deck.length} &middot; shuffled</p>
+  </div>`;
+  footNote();
+}
+function flip() { C.flipped = !C.flipped; drawCard(); }
+function step(d) { C.i = (C.i + d + C.deck.length) % C.deck.length; C.flipped = false; drawCard(); }
+
+/* ================= all questions ================= */
+function allView() {
+  el.innerHTML = `
+    <input type="search" id="find" placeholder="Search all ${ALL.length} questions" oninput="drawAll()"
+           aria-label="Search questions">
+    <div id="list"></div>`;
+  drawAll();
+  footNote();
+}
+function drawAll() {
+  const term = (document.getElementById('find').value || '').toLowerCase().trim();
+  const hits = ALL.filter(q => !term || q.question.toLowerCase().includes(term)
+    || resolve(q).some(a => a.toLowerCase().includes(term)));
+  const secs = [];
+  for (const q of hits) {
+    const key = q.section + ' — ' + q.subsection;
+    const last = secs[secs.length - 1];
+    if (last && last.key === key) last.qs.push(q); else secs.push({ key, qs: [q] });
+  }
+  document.getElementById('list').innerHTML = hits.length ? secs.map(s => `
+    <section class="browse-sec"><h3>${esc(s.key)}</h3>
+      ${s.qs.map(q => `<details class="q${answered(q) ? '' : ' locked'}"><summary>
+        <span class="n tnum">${q.number}</span>
+        <span>${esc(q.question)}${q.senior_65_20 ? ' <span class="star" title="65/20 question">&#9733;</span>' : ''}</span>
+        </summary><div class="body">${answerList(q)}</div></details>`).join('')}
+    </section>`).join('')
+    : '<p style="color:var(--muted);margin-top:24px">Nothing matches that.</p>';
+}
+
+/* ================= reading & writing ================= */
+let R = null;
+function rwView() {
+  if (!R) R = { kind: 'read', i: 0 };
+  drawRW();
+}
+function drawRW() {
+  const set = R.kind === 'read' ? VOCAB.reading : VOCAB.writing;
+  const s = set.sentences[R.i % set.sentences.length];
+  el.innerHTML = `
+  <div class="stack">
+    <div class="row">
+      <button class="btn half ${R.kind === 'read'  ? 'primary' : ''}" onclick="rwKind('read')">Reading</button>
+      <button class="btn half ${R.kind === 'write' ? 'primary' : ''}" onclick="rwKind('write')">Writing</button>
+    </div>
+    <div class="card">
+      <div class="eyebrow">${R.kind === 'read' ? 'Read this sentence aloud' : 'Write this sentence'}</div>
+      <p class="sentence">${esc(s)}</p>
+      <p class="dictate">${R.kind === 'read'
+        ? 'You must read one of three sentences correctly.'
+        : 'The officer reads it to you. You must write one of three correctly.'}</p>
+    </div>
+    <button class="btn primary wide" onclick="rwNext()">Next sentence</button>
+    <p class="gate tnum">${(R.i % set.sentences.length) + 1} of ${set.sentences.length}</p>
+  </div>`;
+}
+function rwKind(k) { R = { kind: k, i: 0 }; drawRW(); }
+function rwNext() { R.i++; drawRW(); }
+
+/* ================= setup ================= */
+function setupView() {
+  const pl = place(), fixed = pl.fixed_answers || {};
+  const opts = STATES.places.map(p =>
+    `<option value="${p.code}"${p.code === P.place ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+
+  el.innerHTML = `
+  <div class="stack">
+    <div class="card">
+      <div class="eyebrow">One-time setup</div>
+      <h2 style="font-size:22px;margin-top:6px">Who and where you are</h2>
+      <p class="sub">Eight of the ${ALL.length} questions have no fixed answer &mdash; they depend on
+        your state and on who holds office today. USCIS keeps those off the question list for
+        exactly that reason. Fill them in once; they stay on this phone and are sent nowhere.</p>
+
+      <div class="field">
+        <label for="place">Your state or territory</label>
+        <select id="place" onchange="setPlace(this.value)">${opts}</select>
+        <div class="help">${pl.capital
+          ? 'Capital: <b>' + esc(pl.capital) + '</b> — question 62 is answered.'
+          : esc(fixed['62'] || '')}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">The people</div>
+      ${fields().map(p => `
+        <div class="field${val(p.k) ? ' done' : ''}">
+          <label for="f-${p.k}">${p.label}</label>
+          <input type="text" id="f-${p.k}" value="${esc(val(p.k))}" autocomplete="off"
+                 placeholder="${p.optional ? 'Optional' : 'Full name'}"
+                 oninput="setPerson('${p.k}', this.value)">
+          ${p.help ? `<div class="help">${p.help}${p.link
+            ? ` <a href="${p.link}" target="_blank" rel="noopener">Look it up</a>` : ''}</div>` : ''}
+        </div>`).join('')}
+    </div>
+
+    <div class="readout" id="readout"></div>
+
+    <div class="card">
+      <div class="eyebrow">Before the interview</div>
+      <p class="sub">Officeholders change. USCIS publishes the current ones at
+        <a href="https://www.uscis.gov/citizenship/testupdates" target="_blank" rel="noopener">uscis.gov/citizenship/testupdates</a>
+        &mdash; worth one look the week before.</p>
+      <button class="btn wide" style="margin-top:14px" onclick="clearProfile()">Clear these answers</button>
+    </div>
+  </div>`;
+  drawReadout();
+  footNote();
+}
+function drawReadout() {
+  const box = document.getElementById('readout');
+  if (!box) return;
+  const gone = missing();
+  box.innerHTML = `<span class="dot${gone.length ? '' : ' ok'}"></span>
+    <span>${gone.length
+      ? `<b>${pool().length} of ${ALL.length}</b> questions live. Still needed: ${
+          gone.map(p => esc(p.short)).join(', ')}.`
+      : `<b>All ${ALL.length} questions are live.</b> Re-check these names before the interview.`}</span>`;
+}
+function setPlace(code) { P.place = code; save(); C = null; setupView(); }
+function setPerson(k, v) {
+  P.people[k] = v;
+  if (!missing().length) P.hideBanner = false;   // nothing left to nag about
+  save();
+  C = null;
+  const f = document.getElementById('f-' + k);
+  if (f) f.parentElement.classList.toggle('done', !!v.trim());
+  drawTabs();
+  drawReadout();
+  footNote();
+}
+function clearProfile() {
+  if (!confirm('Clear your saved names? The state stays.')) return;
+  P.people = {};
+  save();
+  C = null;
+  setupView();
+}
+
+drawTabs();
+setMode('test');
+</script>
+
+</body>
+</html>
